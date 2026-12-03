@@ -1,5 +1,5 @@
 <!--
-last-updated: 2026-11-07 03:29 UTC
+last-updated: 2026-12-03 01:23 UTC
 agent-guide: AGENTS.md — must be updated alongside README.md after every structural change
 -->
 
