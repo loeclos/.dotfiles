@@ -97,7 +97,7 @@ in
         (mkLuaInline "mod .. \" + Tab\"")
         (mkLuaInline ''
           function()
-            local layouts = { "dwindle", "scrolling" }
+            local layouts = { "dwindle", "master", "scrolling" }
             local ws = hl.get_active_workspace()
             for i, l in ipairs(layouts) do
               if l == ws.tiled_layout then

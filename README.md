@@ -1,5 +1,9 @@
 <!--
+<<<<<<< HEAD
 last-updated: 2026-12-02 03:00 UTC
+=======
+last-updated: 2026-12-03 01:23 UTC
+>>>>>>> refs/remotes/origin/main
 agent-guide: AGENTS.md — must be updated alongside README.md after every structural change
 -->
 
