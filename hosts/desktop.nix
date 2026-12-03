@@ -22,4 +22,14 @@
   };
 
   boot.loader.grub.useOSProber = true;
+
+  boot.loader.grub.extraEntries = ''
+    menuentry "Omarchy" {
+      insmod part_gpt
+      insmod part_msdos
+      insmod fat
+      search --no-floppy --fs-uuid --set=root 070F-0FD6
+      chainloader /EFI/limine/limine_x64.efi
+    }
+  '';
 }

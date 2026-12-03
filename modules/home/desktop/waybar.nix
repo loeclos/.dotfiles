@@ -1,4 +1,9 @@
-{ lib, osConfig, ... }:
+{
+  lib,
+  osConfig,
+  theme,
+  ...
+}:
 
 let
   isLaptop = osConfig.networking.hostName == "laptop";
@@ -7,7 +12,51 @@ in
   programs.waybar = {
     enable = true;
 
-    style = ./waybar.css;
+    style =
+      builtins.replaceStrings
+        [
+          "__BG__"
+          "__BG_ALT__"
+          "__FG__"
+          "__FG_ALT__"
+          "__RED__"
+          "__GREEN__"
+          "__YELLOW__"
+          "__BLUE__"
+          "__PURPLE__"
+          "__AQUA__"
+          "__MUTED__"
+          "__ORANGE__"
+          "__GRAY__"
+          "__BRIGHT_RED__"
+          "__BRIGHT_GREEN__"
+          "__BRIGHT_YELLOW__"
+          "__BRIGHT_BLUE__"
+          "__BRIGHT_PURPLE__"
+          "__BRIGHT_AQUA__"
+        ]
+        [
+          theme.palette.bg
+          theme.palette.bgAlt
+          theme.palette.fg
+          theme.palette.fgAlt
+          theme.palette.red
+          theme.palette.green
+          theme.palette.yellow
+          theme.palette.blue
+          theme.palette.purple
+          theme.palette.aqua
+          theme.palette.muted
+          theme.palette.orange
+          theme.palette.gray
+          theme.palette.brightRed
+          theme.palette.brightGreen
+          theme.palette.brightYellow
+          theme.palette.brightBlue
+          theme.palette.brightPurple
+          theme.palette.brightAqua
+        ]
+        (builtins.readFile ./waybar.css);
 
     settings = {
       mainBar = {

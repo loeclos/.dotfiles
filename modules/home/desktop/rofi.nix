@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, theme, ... }:
 
 {
   programs.rofi = {
@@ -19,14 +19,13 @@
       in
       {
         "*" = {
-          # Gruvbox Dark Hard Palette
-          bg0 = mkLiteral "#282828"; # Hard background
-          bg1 = mkLiteral "#32302f";
-          bg2 = mkLiteral "#3c3836";
-          fg0 = mkLiteral "#fbf1c7"; # Bright foreground
-          fg1 = mkLiteral "#ebdbb2";
-          fg2 = mkLiteral "#a89984";
-          green = mkLiteral "#d2bb83"; # TUI accent highlight
+          bg0 = mkLiteral theme.palette.bg;
+          bg1 = mkLiteral theme.palette.bgAlt;
+          bg2 = mkLiteral theme.palette.surface;
+          fg0 = mkLiteral theme.palette.fg;
+          fg1 = mkLiteral theme.palette.fgAlt;
+          fg2 = mkLiteral theme.palette.muted;
+          green = mkLiteral theme.palette.accent;
 
           background-color = mkLiteral "transparent";
           text-color = mkLiteral "@fg1";

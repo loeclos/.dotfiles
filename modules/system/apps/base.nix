@@ -36,6 +36,10 @@ in
     quickemu
     unzip
     wl-clipboard
+    wtype # hex paste on Hyprland (virtual-keyboard protocol; without it dictation copies but never pastes)
+
+    # security
+    gnupg
 
     # ui / theming
     inputs.walt.packages.${system}.default

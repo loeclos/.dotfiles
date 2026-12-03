@@ -45,21 +45,24 @@
     };
 
     decoration = {
-      active_opacity = 0.98;
-      inactive_opacity = 0.95;
+      active_opacity = 1;
+      inactive_opacity = 1;
       rounding = 0;
 
       blur = {
-        enabled = true;
-        size = 3;
+        enabled = false;
+        size = 5;
         passes = 3;
         new_optimizations = true;
-        noise = 0.02;
+        noise = 0.1;
       };
 
     };
 
-    dwindle.preserve_split = true;
+    dwindle = {
+      preserve_split = true;
+      force_split = 2;
+    };
     cursor = {
       no_hardware_cursors = 1;
       hide_on_key_press = true;

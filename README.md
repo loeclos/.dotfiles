@@ -1,5 +1,5 @@
 <!--
-last-updated: 2026-11-07 03:29 UTC
+last-updated: 2026-12-02 03:00 UTC
 agent-guide: AGENTS.md — must be updated alongside README.md after every structural change
 -->
 
@@ -29,7 +29,7 @@ Everything needed to build and theme the system lives in this flake:
   - `lib/mkHost.nix` wires each host with `hosts/common.nix`, Home Manager (`withHome = false` on ISOs), and overlays.
   - `lib/overlays.nix` collects all upstream and local overlays in one file.
   - `lib/autoimport.nix` imports every `.nix` file in a module folder automatically.
-- **`hosts/`** — Machine definitions and `hosts/common.nix` (timezone, locale, NetworkManager, user account). `hosts/desktop.nix` configures NVIDIA early KMS, GRUB OS prober for Windows, the `/mnt/ssd` NTFS mount, and CUDA `ollama`. `hosts/laptop.nix` enables `power-profiles-daemon`. `hosts/hardware/` holds generated `nixos-generate-config` scans. `hosts/live.nix` and `hosts/live-{desktop,laptop}.nix` define the minimal GNOME + recovery installer ISOs with `/iso/dotfiles` embedded.
+- **`hosts/`** — Machine definitions and `hosts/common.nix` (timezone, locale, NetworkManager, user account). `hosts/desktop.nix` configures NVIDIA early KMS, GRUB OS prober for Windows, an explicit Limine chainload for the Omarchy install on the Hitachi drive, the `/mnt/ssd` NTFS mount, and CUDA `ollama`. `hosts/laptop.nix` enables `power-profiles-daemon`. `hosts/hardware/` holds generated `nixos-generate-config` scans. `hosts/live.nix` and `hosts/live-{desktop,laptop}.nix` define the minimal GNOME + recovery installer ISOs with `/iso/dotfiles` embedded.
 - **`modules/`** — Feature modules split into `modules/system/` (boot, hardware, security, virtualisation, desktop, base packages) and `modules/home/` (GTK/Qt/cursor theme, Hyprland and desktop utilities, GUI apps, CLI tools, packages, and XDG associations).
 - **`packages/`** — In-repo derivations and scripts exposed through a single overlay (`packages/default.nix`) as `pkgs.<name>`:
   - `builds/`: `sf-pro-nerd`, `spun`, `ollama-cuda`, `hyprsaver`, `hyprpolkitagent`, and `watershot`.
@@ -49,7 +49,7 @@ lib/
   autoimport.nix                # directory auto-import helper
 hosts/
   common.nix                    # shared timezone, locale, NetworkManager, user groups
-  desktop.nix                   # NVIDIA early-KMS, OS prober, /mnt/ssd, CUDA ollama
+  desktop.nix                   # NVIDIA early-KMS, OS prober, Omarchy Limine chainload, /mnt/ssd, CUDA ollama
   laptop.nix                    # laptop host + power-profiles-daemon
   live.nix                      # shared ISO base (minimal GNOME, recovery tools, install-nix, /iso/dotfiles)
   live-{desktop,laptop}.nix     # per-host installer ISOs (desktop adds NVIDIA)
@@ -86,7 +86,7 @@ assets/
 1. `flake.nix` defines `desktop`, `laptop`, `live-desktop`, and `live-laptop` through `lib/mkHost.nix`. The live ISOs include `installation-cd-graphical-calamares-gnome.nix` and set `withHome = false` to keep the image lean.
 2. `mkHost` wires `hosts/common.nix`, `hosts/<name>.nix`, `lib/overlays.nix`, and Home Manager (`home.nix`), passing `inputs`, `apps`, `osConfig`, `theme`, and `repoRoot` via `specialArgs` and `extraSpecialArgs`.
 3. `modules/system/default.nix` and `modules/home/default.nix` are 3-line manifests using `lib/autoimport.nix`. Dropping a `.nix` file into the right category makes it active immediately. Multi-file features live in their own subfolder with a `default.nix` (currently only `modules/home/desktop/hyprland/`).
-4. Boot uses text-mode GRUB paired with the `mac-style` Plymouth splash (`modules/system/boot.nix`), handing off to `greetd`/`tuigreet` to start Hyprland under UWSM.
+4. Boot uses text-mode GRUB paired with the `mac-style` Plymouth splash (`modules/system/boot.nix`), handing off to `greetd`/`tuigreet` to start Hyprland under UWSM. Desktop GRUB also chainloads Omarchy's Limine from its own ESP; os-prober alone cannot see Omarchy's LUKS-encrypted root.
 
 ## Key design choices
 
@@ -147,6 +147,7 @@ pkexec nix-collect-garbage -d
 
 - **Hyprland Lua config**: Hyprland uses `configType = "lua"` and UWSM manages the session (`systemd.enable = false` in the Home Manager module). Shell-side dispatches use `hl.dsp.*`.
 - **Waybar**: Workspaces use `{name}` with `persistent-only = true` for Hyprland 0.56 compatibility, and the network module stays icon-only.
+- **Omarchy missing from GRUB**: `hosts/desktop.nix` explicitly chainloads `/EFI/limine/limine_x64.efi` from ESP UUID `070F-0FD6` on the Hitachi drive. os-prober cannot inspect its LUKS-encrypted root, so keep this entry until it can reliably detect encrypted Linux installs.
 - **Obsidian blank window after Electron updates**: If Obsidian 1.14.5 opens blank with `webFrame` / `defineProperty` errors after an Electron update, close Obsidian and delete `~/.config/obsidian/{Cache,Code Cache,GPUCache}`. Your vaults are unaffected.
 
 ## License

@@ -1,27 +1,27 @@
-@define-color background #282828;
-@define-color background-alt #32302f;
+@define-color background __BG__;
+@define-color background-alt __BG_ALT__;
 
-@define-color foreground #fbf1c7;
-@define-color foreground-alt #ebdbb2;
+@define-color foreground __FG__;
+@define-color foreground-alt __FG_ALT__;
 
-@define-color black #282828;
-@define-color red #cc241d;
-@define-color green #98971a;
-@define-color yellow #d79921;
-@define-color blue #458588;
-@define-color purple #b16286;
-@define-color aqua #689d6a;
-@define-color gray #a89984;
-@define-color orange #d65d0e;
+@define-color black __BG__;
+@define-color red __RED__;
+@define-color green __GREEN__;
+@define-color yellow __YELLOW__;
+@define-color blue __BLUE__;
+@define-color purple __PURPLE__;
+@define-color aqua __AQUA__;
+@define-color gray __MUTED__;
+@define-color orange __ORANGE__;
 
-@define-color bright-black #928374;
-@define-color bright-red #fb4934;
-@define-color bright-green #b8bb26;
-@define-color bright-yellow #fabd2f;
-@define-color bright-blue #83a598;
-@define-color bright-purple #d3869b;
-@define-color bright-aqua #8ec07c;
-@define-color bright-gray #ebdbb2;
+@define-color bright-black __GRAY__;
+@define-color bright-red __BRIGHT_RED__;
+@define-color bright-green __BRIGHT_GREEN__;
+@define-color bright-yellow __BRIGHT_YELLOW__;
+@define-color bright-blue __BRIGHT_BLUE__;
+@define-color bright-purple __BRIGHT_PURPLE__;
+@define-color bright-aqua __BRIGHT_AQUA__;
+@define-color bright-gray __FG_ALT__;
 
 * {
   border: none;
@@ -39,7 +39,7 @@ window#waybar {
 
 #waybar > box {
   margin: 0px;
-  border-top: 1.5px solid alpha(@foreground, 0.1);
+  border-bottom: 1.5px solid alpha(@foreground, 0.1);
   background-color: @background;
   min-height: 20px;
   transition-property: background-color;

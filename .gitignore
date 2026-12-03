@@ -6,4 +6,6 @@ result-*
 *.backup
 ./modules/home/cli/git.nix
 ./modules/home/cli/github.nix
+./modules/system/security/gnupg.ni:
 ./hosts/hardware/*.nix
+./hosts/*.nix

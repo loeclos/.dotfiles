@@ -14,13 +14,15 @@
 
       # dev
       gh
-      t3code # desktop (t3code-desktop) + CLI (t3); Nix owns updates, not `t3 update`
+      t3code
+      lmstudio
 
       # general
       gnome-calculator
       gnome-text-editor
       obsidian
       safeeyes
+      proton-vpn
 
       # media
       cava
